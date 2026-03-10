@@ -90,19 +90,19 @@ stages:
     params:
       params.yaml:
         train:
-          n_estimators: 100
+          n_estimators: 200
           max_depth: 8
           min_samples_split: 4
           random_state: 42
     outs:
     - path: metrics/scores.json
       hash: md5
-      md5: 3e754d1108d2a4dda9c09e8a06684694
+      md5: ee9c8dbf208007c024b94a94ff32c93f
       size: 118
     - path: models/model.pkl
       hash: md5
-      md5: 18630ce2f7b5aba412658f6b201254b9
-      size: 1842579
+      md5: 239627831426e22257ea354fefd82838
+      size: 3733186
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -112,8 +112,8 @@ stages:
       size: 463377
     - path: models/model.pkl
       hash: md5
-      md5: 18630ce2f7b5aba412658f6b201254b9
-      size: 1842579
+      md5: 239627831426e22257ea354fefd82838
+      size: 3733186
     - path: src/evaluate.py
       hash: md5
       md5: 71fc60497a480f4a01ccd58f91030653
@@ -126,5 +126,5 @@ stages:
     outs:
     - path: metrics/report.json
       hash: md5
-      md5: bd8a97f64c0b1e9969d6011715466a56
+      md5: 63c3c1fa6b249ee5633163dbb27bd1bf
       size: 124
